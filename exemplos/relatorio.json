@@ -1,0 +1,50 @@
+{
+  "execucao": "f62dea63fe15459dbe80a9433f155804",
+  "destino": "ensaio_f62dea63fe15459dbe80a9433f155804",
+  "inicio_utc": "2026-12-12T20:15:11.545812+00:00",
+  "ok": true,
+  "segundos_backup": 0.6169,
+  "segundos_ate_consulta": 0.1999,
+  "verificacoes": {
+    "clientes": {
+      "esperado": 2,
+      "observado": 2,
+      "ok": true
+    },
+    "titulos": {
+      "esperado": 3,
+      "observado": 3,
+      "ok": true
+    },
+    "total_aberto": {
+      "esperado": "50.00",
+      "observado": "50.00",
+      "ok": true
+    },
+    "saldos": {
+      "esperado": {
+        "C-01": "44.00",
+        "C-02": "6.00"
+      },
+      "observado": {
+        "C-01": "44.00",
+        "C-02": "6.00"
+      },
+      "ok": true
+    },
+    "titulos_orfaos": {
+      "esperado": 0,
+      "observado": 0,
+      "ok": true
+    },
+    "vinculo_validado": {
+      "esperado": true,
+      "observado": true,
+      "ok": true
+    }
+  },
+  "versoes": {
+    "pg_dump": "pg_dump (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)",
+    "pg_restore": "pg_restore (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)"
+  }
+}

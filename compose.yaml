@@ -1,0 +1,30 @@
+services:
+  origem:
+    image: postgres:17-alpine
+    environment: {POSTGRES_DB: origem, POSTGRES_PASSWORD: demo_origem}
+    volumes:
+      - original:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-modelo.sql:ro
+      - ./dados/exemplo/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h localhost -U postgres -d origem"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  destino:
+    image: postgres:17-alpine
+    environment: {POSTGRES_PASSWORD: demo_destino}
+    volumes: ["copia:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h localhost -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  executor:
+    build: .
+    depends_on: {origem: {condition: service_healthy}, destino: {condition: service_healthy}}
+    environment: {ARTEFATOS: /srv/artefatos}
+    volumes: ["./artefatos:/srv/artefatos"]
+volumes:
+  original: {}
+  copia: {}

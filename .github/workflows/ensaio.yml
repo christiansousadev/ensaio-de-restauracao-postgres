@@ -1,0 +1,19 @@
+name: Ensaio PostgreSQL
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  restauracao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --wait origem destino
+      - run: docker compose run --rm --build executor python -m ensaio.cli executar
+      - run: docker compose run --rm executor python -m pytest -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorio-sintetico
+          path: artefatos/*/relatorio.json
+      - if: always()
+        run: docker compose down
