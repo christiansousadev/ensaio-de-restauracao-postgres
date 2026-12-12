@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="539" viewBox="0 0 1200 539" font-family="Segoe UI, Arial, sans-serif"><title>All six checks match after restore</title>
+<rect x="0" y="0" width="1200" height="539" fill="#F5F8FA" rx="16"/>
+<rect x="0" y="0" width="1200" height="98" fill="#142B3F" rx="0"/>
+<text x="38" y="36" text-anchor="start" font-size="17" font-weight="700" fill="#90E4D7">DEMO REPORT</text>
+<text x="1162" y="36" text-anchor="end" font-size="18" font-weight="400" fill="#CAE0ED">relatorio.json  /  PostgreSQL 17</text>
+<text x="38" y="77" text-anchor="start" font-size="32" font-weight="700" fill="white">All six checks match after restore</text>
+<text x="38" y="144" text-anchor="start" font-size="22" font-weight="700" fill="#54697C">Check</text>
+<text x="512" y="144" text-anchor="start" font-size="22" font-weight="700" fill="#54697C">Expected</text>
+<text x="804" y="144" text-anchor="start" font-size="22" font-weight="700" fill="#54697C">Observed</text>
+<text x="1055" y="144" text-anchor="start" font-size="22" font-weight="700" fill="#54697C">Result</text>
+<rect x="38" y="164" width="1124" height="1" fill="#DDE6EB" rx="0"/>
+<text x="38" y="203" text-anchor="start" font-size="23" font-weight="400" fill="#142B3F">Customers</text>
+<text x="512" y="203" text-anchor="start" font-size="21" font-weight="400" fill="#142B3F">2</text>
+<text x="804" y="203" text-anchor="start" font-size="21" font-weight="400" fill="#142B3F">2</text>
+<text x="1055" y="203" text-anchor="start" font-size="22" font-weight="700" fill="#087B69">Pass</text>
+<rect x="38" y="223" width="1124" height="1" fill="#DDE6EB" rx="0"/>
+<text x="38" y="262" text-anchor="start" font-size="23" font-weight="400" fill="#142B3F">Invoices</text>
+<text x="512" y="262" text-anchor="start" font-size="21" font-weight="400" fill="#142B3F">3</text>
+<text x="804" y="262" text-anchor="start" font-size="21" font-weight="400" fill="#142B3F">3</text>
+<text x="1055" y="262" text-anchor="start" font-size="22" font-weight="700" fill="#087B69">Pass</text>
+<rect x="38" y="282" width="1124" height="1" fill="#DDE6EB" rx="0"/>
+<text x="38" y="321" text-anchor="start" font-size="23" font-weight="400" fill="#142B3F">Outstanding balance</text>
+<text x="512" y="321" text-anchor="start" font-size="21" font-weight="400" fill="#142B3F">R$ 50.00</text>
+<text x="804" y="321" text-anchor="start" font-size="21" font-weight="400" fill="#142B3F">R$ 50.00</text>
+<text x="1055" y="321" text-anchor="start" font-size="22" font-weight="700" fill="#087B69">Pass</text>
+<rect x="38" y="341" width="1124" height="1" fill="#DDE6EB" rx="0"/>
+<text x="38" y="380" text-anchor="start" font-size="23" font-weight="400" fill="#142B3F">C-01 and C-02 balances</text>
+<text x="512" y="380" text-anchor="start" font-size="21" font-weight="400" fill="#142B3F">R$ 44.00  /  R$ 6.00</text>
+<text x="804" y="380" text-anchor="start" font-size="21" font-weight="400" fill="#142B3F">R$ 44.00  /  R$ 6.00</text>
+<text x="1055" y="380" text-anchor="start" font-size="22" font-weight="700" fill="#087B69">Pass</text>
+<rect x="38" y="400" width="1124" height="1" fill="#DDE6EB" rx="0"/>
+<text x="38" y="439" text-anchor="start" font-size="23" font-weight="400" fill="#142B3F">Orphan invoices</text>
+<text x="512" y="439" text-anchor="start" font-size="21" font-weight="400" fill="#142B3F">0</text>
+<text x="804" y="439" text-anchor="start" font-size="21" font-weight="400" fill="#142B3F">0</text>
+<text x="1055" y="439" text-anchor="start" font-size="22" font-weight="700" fill="#087B69">Pass</text>
+<rect x="38" y="459" width="1124" height="1" fill="#DDE6EB" rx="0"/>
+<text x="38" y="498" text-anchor="start" font-size="23" font-weight="400" fill="#142B3F">Validated foreign key</text>
+<text x="512" y="498" text-anchor="start" font-size="21" font-weight="400" fill="#142B3F">Yes</text>
+<text x="804" y="498" text-anchor="start" font-size="21" font-weight="400" fill="#142B3F">Yes</text>
+<text x="1055" y="498" text-anchor="start" font-size="22" font-weight="700" fill="#087B69">Pass</text>
+</svg>

@@ -1,10 +1,16 @@
-# Ensaio de restauração PostgreSQL
+# PostgreSQL restore rehearsal
 
-Este laboratório cria uma cópia lógica de uma base financeira fictícia e verifica se ela volta a responder corretamente em outra instância. O leitor de origem tem permissão para consultar os dados. Cada execução cria um banco independente no destino e mantém um relatório de conferência.
+[![Ler em português (PT-BR)](docs/readme-pt-br.svg)](README.pt-BR.md)
 
-## Executar
+Can a restored database answer a business query correctly? This local lab backs up a fictional accounts receivable database on PostgreSQL 17, restores it on a second instance and checks the **R$50 outstanding balance** at both customer and aggregate levels.
 
-Requer Docker com Compose v2. Nenhuma porta de banco é publicada no host.
+![The restored sample matches the six checks for counts, balances and referential integrity](docs/report.svg)
+
+*These expected and observed values come from the [sample JSON report](exemplos/relatorio.json). Execution IDs and timings vary.*
+
+## Run the rehearsal
+
+Use Docker with Compose v2. From the repository root, run the following commands in PowerShell. Neither database publishes a port to the host.
 
 ~~~powershell
 docker compose up -d --wait origem destino
@@ -13,20 +19,23 @@ docker compose run --rm executor python -m pytest -q
 Get-ChildItem -Path .\artefatos -Filter relatorio.json -Recurse
 ~~~
 
-O primeiro comando carrega os dois clientes e três títulos. O executor roda `pg_dump -Fc`, guarda o SHA-256 e as versões, lê novamente o manifesto e executa `pg_restore --single-transaction` em um banco novo. A primeira consulta bem-sucedida de saldo encerra a medição do tempo de restauração. A duração depende da máquina.
+The CLI prints the report and returns 0 on success. Look for `"ok": true` at the top level and inside each entry under `verificacoes`. A failed integrity check returns 1.
 
-| Conferência | Esperado |
-|---|---:|
-| Clientes e títulos | 2 e 3 |
-| C-01 · Loja Horizonte | R$ 44,00 |
-| C-02 · Mercado Estrela | R$ 6,00 |
-| Total em aberto | R$ 50,00 |
-| Títulos órfãos | 0 |
+## Follow the restore
 
-## Evidências e operação
+1. The [source scripts](db/schema.sql) and [synthetic seed](dados/exemplo/seed.sql) create two customers and three invoices. The executor reads their values through a read-only account and checks the reference data.
+2. [The CLI](ensaio/cli.py) runs `pg_dump` in custom format. It records SHA-256, the source measurements and the tool versions in the manifest.
+3. The executor rereads the manifest and verifies the dump hash before creating a new destination database. It runs `pg_restore --single-transaction`, then checks customer C-01 using the [balance query](ensaio/consulta.py).
+4. [The verification code](ensaio/verificacoes.py) compares row counts, balances and foreign-key integrity. The expected balances are R$44 for C-01 and R$6 for C-02, with zero orphan invoices and a validated foreign key.
 
-Cada subpasta de `artefatos/` contém o dump, o manifesto e o relatório. Consulte o [relatório sintético de exemplo](exemplos/relatorio.json). Um erro de integridade encerra a operação com código 1. Os testes modificam uma cópia temporária do dump, confirmam que o banco não é criado e verificam a detecção de contagem incompatível.
+## Inspect the evidence
 
-Os scripts em `db/` e `dados/exemplo/` inicializam uma origem estática. As verificações estão em `ensaio/verificacoes.py`. A referência de saldo usa a mesma função da consulta funcional. O roteiro é um ensaio controlado de backup lógico do PostgreSQL 17. A medição não representa o tempo de recuperação de um ambiente empresarial.
+Each `artefatos/<run-id>/` directory contains `copia.dump`, `manifesto.json` and `relatorio.json` after a successful run. `segundos_backup` measures the dump. `segundos_ate_consulta` starts immediately before restore and stops after the first successful balance check. It excludes the dump, initial hash check and destination creation.
 
-`docker compose down` encerra as instâncias e preserva os volumes. Os bancos de ensaio permanecem disponíveis para inspeção no destino. A CI executa a mesma CLI e publica apenas o relatório como artefato. As credenciais locais do Compose são fictícias. Não substitua os dados deste exemplo por dumps de empresas.
+[The tests](tests/test_ensaio.py) exercise independent runs, tamper with a temporary copy and verify that a hash mismatch prevents database creation. They also check a mismatched count. [GitHub Actions](.github/workflows/ensaio.yml) runs the same commands and uploads only the JSON report.
+
+Use `docker compose down` to stop both instances. Volumes and rehearsal databases remain available for inspection. Each run creates a new target database. Keep this exercise limited to fictional records. Its timing describes this small dataset and machine only.
+
+---
+
+[**Developer Christian Sousa**](https://christiansousa.dev)
